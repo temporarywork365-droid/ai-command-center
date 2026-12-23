@@ -1,0 +1,165 @@
+{
+  "generated_at": "2026-12-23T10:18:29.499271",
+  "date_label": "23 Dec 2026, 10:18 AM",
+  "trending_repos": [
+    {
+      "name": "mrnote-ai/MRNote",
+      "stars": 4092,
+      "language": "TypeScript",
+      "url": "https://github.com/mrnote-ai/MRNote",
+      "description": "There can be more than Notion, Miro and Microsoft Office. MRNote is a next-gen AI workspace that brings writing, drawing, planning and real Word, Excel, PowerPoint and PDF editing all together. Built on open-source editors, collaborative and ready to use. MRNote grew out of MR Office (5k+ stars on GitHub).",
+      "monetization_angle": "AI Automation Agency / Client Workflow SaaS"
+    },
+    {
+      "name": "erkamyaman/sleepytoken",
+      "stars": 2546,
+      "language": "Rust",
+      "url": "https://github.com/erkamyaman/sleepytoken",
+      "description": "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
+      "monetization_angle": "AI Automation Agency / Client Workflow SaaS"
+    },
+    {
+      "name": "Gradiated/grad",
+      "stars": 1633,
+      "language": "Python",
+      "url": "https://github.com/Gradiated/grad",
+      "description": "Open-source post-training stack for developers. Train, evaluate and ship task-specific models.",
+      "monetization_angle": "Private AI Setup for Businesses (Zero-Cloud Cost)"
+    },
+    {
+      "name": "sherwinvishesh/Intelligent-Model-Router",
+      "stars": 1108,
+      "language": "Python",
+      "url": "https://github.com/sherwinvishesh/Intelligent-Model-Router",
+      "description": "Stop paying top-model prices for easy prompts. A free, open-source router scores every prompt on your machine and sends it to the cheapest model that can do it. Up to 76% less.",
+      "monetization_angle": "AI Automation Agency / Client Workflow SaaS"
+    },
+    {
+      "name": "xuliang2024/lowb",
+      "stars": 1035,
+      "language": "TypeScript",
+      "url": "https://github.com/xuliang2024/lowb",
+      "description": "AI \u8ba2\u9605\u5361\u7f51\u6bd4\u4ef7\u3001\u81ea\u52a9\u5c0f\u5e97\u884c\u60c5\u4e0e API \u4e2d\u8f6c\u7ad9\u76d1\u63a7\u96f7\u8fbe\uff08lowb.cc\uff09\uff1a\u805a\u5408 1,400+ \u5361\u7f51/\u53d1\u5361\u7ad9 39,500+ \u5546\u54c1\u62a5\u4ef7\uff0c\u5bf9\u6bd4 ChatGPT Plus/Pro\u3001Claude\u3001Gemini\u3001Grok\u3001Cursor \u6709\u8d27\u6700\u4f4e\u4ef7\u300190 \u5929\u4ef7\u683c\u5386\u53f2\u4e0e 170+ API \u4e2d\u8f6c\u7ad9\u53ef\u7528\u7387\uff0c\u5185\u7f6e AI Agent \u91c7\u8d2d CLI\u3002AI subscription & API relay price comparison tracker.",
+      "monetization_angle": "AI Automation Agency / Client Workflow SaaS"
+    },
+    {
+      "name": "DominikScholz/walzer",
+      "stars": 1005,
+      "language": "TypeScript",
+      "url": "https://github.com/DominikScholz/walzer",
+      "description": "The three.js of audio: write songs in a few lines of JavaScript in a live editor, then play them in any app with a small Rust/WASM engine. AI-first and MIT-licensed.",
+      "monetization_angle": "Creator SaaS / Faceless YouTube & Dubbing Agency"
+    },
+    {
+      "name": "aporiafox/AI-Xue",
+      "stars": 1000,
+      "language": "Typst",
+      "url": "https://github.com/aporiafox/AI-Xue",
+      "description": "Foundations of AI (\u300aAI\u5b66\u300b/ AI-Xue) \u2014 Free-to-read high-school AI & LLM math textbook (Typst + interactive labs). English Vol. 2 (71p, 20 bounds) + Chinese Vol. 1\u20132 (178p). Text CC BY-NC-SA 4.0; Typst themes & scripts MIT.",
+      "monetization_angle": "Private AI Setup for Businesses (Zero-Cloud Cost)"
+    },
+    {
+      "name": "onuncapca1973/patchmind-free-api-for-blender",
+      "stars": 718,
+      "language": "Multi",
+      "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
+      "description": "Free AI for Blender that edits only what you select: draw a region, pick faces or click an object to retexture, restyle, sculpt or swap it. No API key needed.",
+      "monetization_angle": "Private AI Setup for Businesses (Zero-Cloud Cost)"
+    }
+  ],
+  "ai_news": [
+    {
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "score": 1385,
+      "comments": 273,
+      "url": "https://mistral.ai/news/mistral-discovery/"
+    },
+    {
+      "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+      "score": 276,
+      "comments": 26,
+      "url": "https://news.ycombinator.com/item?id=51016411"
+    },
+    {
+      "title": "Can decoding dog DNA explain how genes influence personality?",
+      "score": 10,
+      "comments": 0,
+      "url": "https://news.arizona.edu/news/can-decoding-doggie-dna-explain-how-genes-influence-personality"
+    },
+    {
+      "title": "Google got Gemini back to the frontier",
+      "score": 321,
+      "comments": 136,
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    },
+    {
+      "title": "Ask HN: AI Labs, are there adults in the room?",
+      "score": 57,
+      "comments": 60,
+      "url": "https://news.ycombinator.com/item?id=51017485"
+    },
+    {
+      "title": "An update on OpenAI's approach to safety cases",
+      "score": 66,
+      "comments": 19,
+      "url": "https://openai.com/index/openai-safety-cases-update/"
+    },
+    {
+      "title": "My challenge to everyone making TLA+ model checkers",
+      "score": 108,
+      "comments": 12,
+      "url": "https://buttondown.com/hillelwayne/archive/my-challenge-to-everyone-making-tla-model-checkers/"
+    },
+    {
+      "title": "Claude won't finish an XSS audit on my own website without \u201cDefense Access\u201d",
+      "score": 1697,
+      "comments": 514,
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+    }
+  ],
+  "hf_models": [
+    {
+      "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "likes": 2420,
+      "downloads": 29753,
+      "pipeline_tag": "image-text-to-text",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    {
+      "id": "meta-models/Muse-Glimmer-1.5-30B",
+      "likes": 1530,
+      "downloads": 36579,
+      "pipeline_tag": "image-text-to-text",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "likes": 4744,
+      "downloads": 152991,
+      "pipeline_tag": "image-text-to-text",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B",
+      "likes": 11331,
+      "downloads": 475674,
+      "pipeline_tag": "image-text-to-text",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "likes": 862,
+      "downloads": 11344,
+      "pipeline_tag": "text-generation",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+    },
+    {
+      "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "likes": 886,
+      "downloads": 7771,
+      "pipeline_tag": "image-text-to-text",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    }
+  ],
+  "errors": []
+}
