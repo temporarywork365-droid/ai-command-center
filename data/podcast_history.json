@@ -1,0 +1,279 @@
+[
+  {
+    "url": "https://youtu.be/lSPiaRaM8wI",
+    "title": "Claude Just Became a Whole New AI With Opus 5.6 (6 New Updates You Need to See)",
+    "channel": "Vaibhav Sisinty",
+    "duration_sec": 1062,
+    "duration_label": "17:42",
+    "chapters": [
+      {
+        "start_time": 0,
+        "end_time": 61,
+        "title": "<Untitled Chapter 1>"
+      },
+      {
+        "start_time": 61,
+        "title": "Update 1: Claude Opus 5.6",
+        "end_time": 121
+      },
+      {
+        "start_time": 121,
+        "title": "Update 2: Sonnet 5.6, free for everyone",
+        "end_time": 149
+      },
+      {
+        "start_time": 149,
+        "title": "Updates 3 to 5: Holiday limits, live translation, Sheets",
+        "end_time": 176
+      },
+      {
+        "start_time": 176,
+        "title": "Update 6: Claude 3D Builds",
+        "end_time": 287
+      },
+      {
+        "start_time": 287,
+        "title": "No. 10: 283 LinkedIn messages as a marble run",
+        "end_time": 332
+      },
+      {
+        "start_time": 332,
+        "title": "No. 9: A game where you play god",
+        "end_time": 367
+      },
+      {
+        "start_time": 367,
+        "title": "No. 8: Opus 5.5 vs 5.6 drawing test",
+        "end_time": 388
+      },
+      {
+        "start_time": 388,
+        "title": "No. 7: A long article in 30 seconds",
+        "end_time": 445
+      },
+      {
+        "start_time": 445,
+        "title": "No. 6: Santa sleigh game",
+        "end_time": 469
+      },
+      {
+        "start_time": 469,
+        "title": "No. 5: How chips are made",
+        "end_time": 509
+      },
+      {
+        "start_time": 509,
+        "title": "No. 4: A watch that comes apart",
+        "end_time": 526
+      },
+      {
+        "start_time": 526,
+        "title": "No. 3: Sketch to supercar",
+        "end_time": 545
+      },
+      {
+        "start_time": 545,
+        "title": "No. 2: The 3D print that didn\u2019t fit",
+        "end_time": 601
+      },
+      {
+        "start_time": 601,
+        "title": "No. 1: The blacksmith, and \u201cAstra still better\u201d",
+        "end_time": 835
+      }
+    ],
+    "transcript_segments_count": 25,
+    "llm_wisdom": null,
+    "takeaways": [
+      {
+        "timestamp": "01:01",
+        "sec": 61,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=61s",
+        "point": "Chapter: Update 1: Claude Opus 5.6"
+      },
+      {
+        "timestamp": "02:01",
+        "sec": 121,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=121s",
+        "point": "Chapter: Update 2: Sonnet 5.6, free for everyone Chapter: Updates 3 to 5: Holiday limits, live translation, Sheets"
+      },
+      {
+        "timestamp": "02:56",
+        "sec": 176,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=176s",
+        "point": "Chapter: Update 6: Claude 3D Builds"
+      },
+      {
+        "timestamp": "04:47",
+        "sec": 287,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=287s",
+        "point": "Chapter: No. 10: 283 LinkedIn messages as a marble run"
+      },
+      {
+        "timestamp": "05:32",
+        "sec": 332,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=332s",
+        "point": "Chapter: No. 9: A game where you play god Chapter: No. 8: Opus 5.5 vs 5.6 drawing test"
+      },
+      {
+        "timestamp": "06:28",
+        "sec": 388,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=388s",
+        "point": "Chapter: No. 7: A long article in 30 seconds"
+      },
+      {
+        "timestamp": "07:25",
+        "sec": 445,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=445s",
+        "point": "Chapter: No. 6: Santa sleigh game Chapter: No. 5: How chips are made"
+      },
+      {
+        "timestamp": "08:29",
+        "sec": 509,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=509s",
+        "point": "Chapter: No. 4: A watch that comes apart Chapter: No. 3: Sketch to supercar"
+      },
+      {
+        "timestamp": "09:05",
+        "sec": 545,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=545s",
+        "point": "Chapter: No. 2: The 3D print that didn\u2019t fit"
+      },
+      {
+        "timestamp": "15:58",
+        "sec": 958,
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=958s",
+        "point": "Chapter: Should you switch? \ud83d\udcd8 Free step-by-step guide to everything in this video, with prompts to copy: https://stayingahead.com/claude-opus-5-6-playbook Claude Opus 5.6 is here, and it's only one of six new things in Claude. People have already used it to ma..."
+      }
+    ],
+    "quotes": [
+      {
+        "timestamp": "01:01",
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=61s",
+        "quote": "Chapter: Update 1: Claude Opus 5.6"
+      },
+      {
+        "timestamp": "02:01",
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=121s",
+        "quote": "Chapter: Update 2: Sonnet 5.6, free for everyone Chapter: Updates 3 to 5: Holiday limits, live translation, Sheets"
+      },
+      {
+        "timestamp": "02:56",
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=176s",
+        "quote": "Chapter: Update 6: Claude 3D Builds"
+      },
+      {
+        "timestamp": "04:47",
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=287s",
+        "quote": "Chapter: No. 10: 283 LinkedIn messages as a marble run"
+      },
+      {
+        "timestamp": "05:32",
+        "jump_url": "https://youtu.be/lSPiaRaM8wI?t=332s",
+        "quote": "Chapter: No. 9: A game where you play god Chapter: No. 8: Opus 5.5 vs 5.6 drawing test"
+      }
+    ],
+    "actions": [
+      "Pick 1 key idea from 'Claude Just Became a Whole New AI With Opus 5.6 (6 New ' and test it for the next 7 days.",
+      "Turn the top 3 timestamped insights into a LinkedIn carousel & Twitter thread.",
+      "Save the highest-impact timestamp clips to reuse as hooks in your next YouTube video."
+    ],
+    "fabric_repo": "C:\\Users\\Asus\\.gemini\\antigravity\\scratch\\github-repos\\fabric",
+    "generated_at": "2026-12-23T10:06:54.381687"
+  },
+  {
+    "url": "https://youtu.be/lSPiaRaM8wI",
+    "title": "Claude Just Became a Whole New AI With Opus 5.6 (6 New Updates You Need to See)",
+    "channel": "Vaibhav Sisinty",
+    "duration_sec": 1062,
+    "duration_label": "17:42",
+    "chapters": [
+      {
+        "start_time": 0,
+        "end_time": 61,
+        "title": "<Untitled Chapter 1>"
+      },
+      {
+        "start_time": 61,
+        "title": "Update 1: Claude Opus 5.6",
+        "end_time": 121
+      },
+      {
+        "start_time": 121,
+        "title": "Update 2: Sonnet 5.6, free for everyone",
+        "end_time": 149
+      },
+      {
+        "start_time": 149,
+        "title": "Updates 3 to 5: Holiday limits, live translation, Sheets",
+        "end_time": 176
+      },
+      {
+        "start_time": 176,
+        "title": "Update 6: Claude 3D Builds",
+        "end_time": 287
+      },
+      {
+        "start_time": 287,
+        "title": "No. 10: 283 LinkedIn messages as a marble run",
+        "end_time": 332
+      },
+      {
+        "start_time": 332,
+        "title": "No. 9: A game where you play god",
+        "end_time": 367
+      },
+      {
+        "start_time": 367,
+        "title": "No. 8: Opus 5.5 vs 5.6 drawing test",
+        "end_time": 388
+      },
+      {
+        "start_time": 388,
+        "title": "No. 7: A long article in 30 seconds",
+        "end_time": 445
+      },
+      {
+        "start_time": 445,
+        "title": "No. 6: Santa sleigh game",
+        "end_time": 469
+      },
+      {
+        "start_time": 469,
+        "title": "No. 5: How chips are made",
+        "end_time": 509
+      },
+      {
+        "start_time": 509,
+        "title": "No. 4: A watch that comes apart",
+        "end_time": 526
+      },
+      {
+        "start_time": 526,
+        "title": "No. 3: Sketch to supercar",
+        "end_time": 545
+      },
+      {
+        "start_time": 545,
+        "title": "No. 2: The 3D print that didn\u2019t fit",
+        "end_time": 601
+      },
+      {
+        "start_time": 601,
+        "title": "No. 1: The blacksmith, and \u201cAstra still better\u201d",
+        "end_time": 835
+      }
+    ],
+    "transcript_segments_count": 0,
+    "llm_wisdom": null,
+    "takeaways": [],
+    "quotes": [],
+    "actions": [
+      "Pick 1 key idea from 'Claude Just Became a Whole New AI With Opus 5.6 (6 New ' and test it for the next 7 days.",
+      "Turn the top 3 timestamped insights into a LinkedIn carousel & Twitter thread.",
+      "Save the highest-impact timestamp clips to reuse as hooks in your next YouTube video."
+    ],
+    "fabric_repo": "C:\\Users\\Asus\\.gemini\\antigravity\\scratch\\github-repos\\fabric",
+    "generated_at": "2026-12-23T10:04:19.772896"
+  }
+]
