@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Personal AI Command Center</title>
+<style>
+  :root { --bg:#0D0C0A; --panel:#161412; --card:#1D1A17; --border:#2E2A26; --text:#F5F2EB; --muted:#A8A29E; --accent:#E07A4F; --sage:#9AB48B; --blue:#38BDF8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Segoe UI, system-ui, sans-serif; display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+  @media (max-width:860px){ body { grid-template-columns:1fr; } aside { border-right:0; border-bottom:1px solid var(--border); } }
+  aside { background:var(--panel); border-right:1px solid var(--border); padding:24px 16px; display:flex; flex-direction:column; gap:8px; }
+  .brand { font-family:Georgia, serif; font-size:22px; font-weight:700; color:var(--text); padding:0 10px 16px; border-bottom:1px solid var(--border); margin-bottom:8px; }
+  .brand span { color:var(--accent); }
+  .nav-btn { text-align:left; background:transparent; color:var(--muted); border:1px solid transparent; padding:12px 14px; border-radius:12px; cursor:pointer; font-size:14px; font-weight:600; transition:.15s; }
+  .nav-btn:hover { background:#221E1B; color:var(--text); }
+  .nav-btn.active { background:rgba(224,122,79,0.16); color:var(--accent); border-color:rgba(224,122,79,0.4); }
+  main { padding:28px 34px; max-width:1240px; width:100%; }
+  .tab { display:none; }
+  .tab.active { display:block; }
+  h1 { font-family:Georgia, serif; margin:0 0 6px; font-size:28px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:22px; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  input, select, textarea { background:#11100E; border:1px solid var(--border); color:var(--text); padding:12px 14px; border-radius:10px; font-size:14px; font-family:inherit; }
+  input.grow { flex:1; min-width:260px; }
+  button.primary { background:var(--accent); color:#140D0A; border:0; padding:12px 20px; border-radius:10px; font-weight:800; cursor:pointer; font-size:14px; }
+  button.sec { background:#24201C; color:var(--text); border:1px solid var(--border); padding:9px 14px; border-radius:10px; font-weight:700; cursor:pointer; font-size:13px; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; }
+  .card h3 { margin:0 0 8px; font-size:16px; }
+  .tag { display:inline-block; font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; background:rgba(224,122,79,0.16); color:var(--accent); margin-right:6px; }
+  .tag.sage { background:rgba(154,180,139,0.18); color:var(--sage); }
+  .tag.blue { background:rgba(56,189,248,0.16); color:var(--blue); }
+  .point { background:#13110F; border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:10px; font-size:14px; line-height:1.5; }
+  .ts { color:var(--accent); font-weight:800; text-decoration:none; margin-right:8px; font-family:Consolas, monospace; }
+  pre.post-box { white-space:pre-wrap; background:#11100E; border:1px solid var(--border); padding:16px; border-radius:12px; font-family:Segoe UI, sans-serif; font-size:14px; line-height:1.55; margin:10px 0; }
+  .status { font-size:13px; color:var(--sage); min-height:20px; margin-bottom:12px; }
+  .repo-pill { display:inline-block; background:#141210; border:1px solid var(--border); padding:6px 12px; border-radius:8px; margin:4px; font-size:12px; font-family:Consolas, monospace; }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">AI Command <span>Center</span></div>
+  <button class="nav-btn active" onclick="showTab('radar', this)">📡 Daily AI & GitHub Radar</button>
+  <button class="nav-btn" onclick="showTab('podcast', this)">🎙️ Podcast Summarizer</button>
+  <button class="nav-btn" onclick="showTab('social', this)">✍️ LinkedIn & X Studio</button>
+  <button class="nav-btn" onclick="showTab('factory', this)">🎬 Video Factory & 45 Repos</button>
+  <button class="nav-btn" onclick="showTab('settings', this)">⚙️ Free Keys & 24/7 Cloud</button>
+  <div style="margin-top:auto;font-size:12px;color:var(--muted);padding:10px;" id="sideStats">Loading...</div>
+</aside>
+
+<main>
+  <!-- TAB 1: DAILY AI & GITHUB RADAR -->
+  <section id="tab-radar" class="tab active">
+    <h1>Daily AI & GitHub Radar</h1>
+    <div class="sub">Live scan of Viral GitHub Repos (with money-making angles), Top AI News, and Hugging Face Trending Models.</div>
+    <div class="bar">
+      <button class="primary" id="radarBtn" onclick="scanRadar()">Scan Live AI & GitHub Now</button>
+      <span id="radarTime" style="align-self:center;color:var(--muted);font-size:13px;"></span>
+    </div>
+    <div class="status" id="radarStatus"></div>
+    <h2 style="font-size:18px;margin:12px 0;">🔥 Trending Useful GitHub Repos</h2>
+    <div class="grid" id="radarRepos"></div>
+    <h2 style="font-size:18px;margin:24px 0 12px;">⚡ Today's AI Boom & Model News</h2>
+    <div class="grid" id="radarNews"></div>
+    <h2 style="font-size:18px;margin:24px 0 12px;">🤗 Latest Trending Hugging Face Models</h2>
+    <div class="grid" id="radarHF"></div>
+  </section>
+
+  <!-- TAB 2: PODCAST & YOUTUBE WISDOM EXTRACTOR -->
+  <section id="tab-podcast" class="tab">
+    <h1>Podcast & YouTube Wisdom Extractor</h1>
+    <div class="sub">Paste any Raj Shamani podcast or long YouTube video URL → get Top 10 Takeaways, Timestamped Quotes & 1-Click LinkedIn/X Posts.</div>
+    <div class="bar">
+      <input class="grow" id="podUrl" placeholder="Paste YouTube URL (e.g. https://youtu.be/...)" />
+      <button class="primary" id="podBtn" onclick="runPodcast()">Extract Wisdom (yt-dlp + Fabric)</button>
+    </div>
+    <div class="status" id="podStatus"></div>
+    <div id="podOutput"></div>
+  </section>
+
+  <!-- TAB 3: LINKEDIN & X AUTO-POST STUDIO -->
+  <section id="tab-social" class="tab">
+    <h1>LinkedIn & X (Twitter) Ghostwriter Studio</h1>
+    <div class="sub">Generate daily high-converting LinkedIn posts & 5-tweet X threads in your name — 1-click Copy, Share, or Composio Auto-Post.</div>
+    <div class="bar">
+      <input class="grow" id="socTopic" placeholder="Topic or GitHub Repo (e.g. Claude Opus 5.6 or Paperclip AI)" />
+      <select id="socTone">
+        <option value="hinglish">Hinglish (Creator Style)</option>
+        <option value="english">Clean English (Global)</option>
+      </select>
+      <button class="primary" id="socBtn" onclick="genSocial()">Generate LinkedIn + X Thread</button>
+    </div>
+    <div class="status" id="socStatus"></div>
+    <div id="socDrafts"></div>
+  </section>
+
+  <!-- TAB 4: VIDEO FACTORY & 45 REPOS -->
+  <section id="tab-factory" class="tab">
+    <h1>Video Factory & 45 Cloned GitHub Repos</h1>
+    <div class="sub">Your local Remotion + Blender 5.3 + Neural TTS Video Factory renders and all 45 cloned open-source repositories.</div>
+    <div class="grid" id="vfProjects"></div>
+    <h2 style="font-size:18px;margin:24px 0 10px;">📦 Connected Local Repositories (<span id="repoCount">0</span>)</h2>
+    <div class="card" id="repoList"></div>
+  </section>
+
+  <!-- TAB 5: FREE KEYS & 24/7 CLOUD -->
+  <section id="tab-settings" class="tab">
+    <h1>Free API Keys & 24/7 Cloud Automation</h1>
+    <div class="sub">Optional free keys (works even without keys!). Add Free Gemini or Groq key for deeper Hindi/English AI summaries, or Composio key for 1-click LinkedIn/X auto-posting.</div>
+    <div class="card" style="max-width:640px;display:grid;gap:12px;">
+      <label style="font-size:13px;color:var(--muted)">Your Name (for LinkedIn/X Posts)</label>
+      <input id="kAuthor" placeholder="e.g. Rahul" />
+      <label style="font-size:13px;color:var(--muted)">Google Gemini Free API Key (aistudio.google.com)</label>
+      <input id="kGemini" type="password" placeholder="Optional — AIza..." />
+      <label style="font-size:13px;color:var(--muted)">Groq Free API Key (console.groq.com)</label>
+      <input id="kGroq" type="password" placeholder="Optional — gsk_..." />
+      <label style="font-size:13px;color:var(--muted)">Composio Free API Key (for LinkedIn & X Auto-Post)</label>
+      <input id="kComposio" type="password" placeholder="Optional — composio key..." />
+      <button class="primary" onclick="saveKeysUI()">Save Settings Locally</button>
+      <div class="status" id="keyStatus"></div>
+    </div>
+    <div class="card" style="max-width:640px;margin-top:16px;">
+      <h3>☁️ Run 24/7 Even When Laptop Is OFF (100% Free)</h3>
+      <p style="color:var(--muted);font-size:14px;line-height:1.55;">
+        We already created <code>.github/workflows/daily-radar.yml</code> in this project. Push this folder to a private GitHub repo and add your free <code>GEMINI_API_KEY</code> in GitHub Secrets — GitHub Actions will automatically scan AI news + trending repos and generate your LinkedIn & X drafts every morning at 8:00 AM IST!
+      </p>
+    </div>
+  </section>
+</main>
+
+<script>
+let STATE = {};
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+async function bootstrap() {
+  const res = await fetch('/api/bootstrap');
+  STATE = await res.json();
+  document.getElementById('sideStats').textContent = `${STATE.factory.repos_count} Local Repos • ${STATE.drafts.length} Social Drafts`;
+  document.getElementById('kAuthor').value = STATE.keys.author_name || '';
+  renderRadar(STATE.radar);
+  renderPodcasts(STATE.podcasts);
+  renderDrafts(STATE.drafts);
+  renderFactory(STATE.factory);
+}
+
+function renderRadar(r) {
+  if (!r) {
+    document.getElementById('radarRepos').innerHTML = '<div class="card" style="color:var(--muted)">Click "Scan Live AI & GitHub Now" to fetch today\'s trending repos & AI news!</div>';
+    return;
+  }
+  document.getElementById('radarTime').textContent = 'Last scan: ' + (r.date_label || '');
+  document.getElementById('radarRepos').innerHTML = (r.trending_repos || []).map(x => `
+    <div class="card">
+      <div style="margin-bottom:8px;"><span class="tag">★ ${x.stars.toLocaleString()}</span><span class="tag blue">${x.language}</span></div>
+      <h3><a href="${x.url}" target="_blank" style="color:var(--text);text-decoration:none;">${x.name}</a></h3>
+      <p style="color:var(--muted);font-size:13px;line-height:1.45;">${x.description}</p>
+      <div style="font-size:12px;color:var(--sage);margin:10px 0;">💰 ${x.monetization_angle}</div>
+      <button class="sec" onclick='sendToSocial(${JSON.stringify(x.name)}, ${JSON.stringify([x.description, "Monetization: " + x.monetization_angle, "GitHub: " + x.url])})'>✍️ Turn into LinkedIn/X Post</button>
+    </div>
+  `).join('');
+
+  document.getElementById('radarNews').innerHTML = (r.ai_news || []).map(n => `
+    <div class="card">
+      <span class="tag">▲ ${n.score} pts</span><span class="tag sage">${n.comments} comments</span>
+      <h3 style="margin-top:8px;"><a href="${n.url}" target="_blank" style="color:var(--text);text-decoration:none;">${n.title}</a></h3>
+    </div>
+  `).join('');
+
+  document.getElementById('radarHF').innerHTML = (r.hf_models || []).map(m => `
+    <div class="card">
+      <span class="tag blue">${m.pipeline_tag}</span><span class="tag">♥ ${m.likes}</span>
+      <h3 style="margin-top:8px;"><a href="${m.url}" target="_blank" style="color:var(--text);text-decoration:none;">${m.id}</a></h3>
+    </div>
+  `).join('');
+}
+
+async function scanRadar() {
+  const btn = document.getElementById('radarBtn'), st = document.getElementById('radarStatus');
+  btn.disabled = true; st.textContent = 'Scanning live GitHub Trending, Hacker News AI & Hugging Face...';
+  try {
+    const res = await fetch('/api/radar/scan', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+    const data = await res.json();
+    if (data.ok) { renderRadar(data.radar); st.textContent = 'Live AI Radar updated!'; }
+    else st.textContent = 'Error: ' + data.error;
+  } finally { btn.disabled = false; }
+}
+
+function renderPodcasts(list) {
+  if (!list || !list.length) {
+    document.getElementById('podOutput').innerHTML = '<div class="card" style="color:var(--muted)">Paste any YouTube / Raj Shamani podcast link above and hit Extract Wisdom!</div>';
+    return;
+  }
+  const p = list[0];
+  document.getElementById('podOutput').innerHTML = `
+    <div class="card">
+      <span class="tag">${p.channel}</span><span class="tag blue">${p.duration_label}</span><span class="tag sage">${p.transcript_segments_count} transcript segments</span>
+      <h2 style="margin:10px 0 14px;font-family:Georgia,serif;">${p.title}</h2>
+      <div class="bar">
+        <button class="primary" onclick='sendToSocial(${JSON.stringify(p.title)}, ${JSON.stringify(p.takeaways.slice(0,4).map(t=>t.point))})'>✍️ Turn Podcast into LinkedIn & X Posts</button>
+      </div>
+      ${p.llm_wisdom ? `<pre class="post-box">${p.llm_wisdom}</pre>` : ''}
+      <h3 style="margin:14px 0 10px;">📌 Top Timestamped Takeaways (Click timestamp to jump)</h3>
+      ${(p.takeaways || []).map(t => `<div class="point"><a class="ts" target="_blank" href="${t.jump_url}">[${t.timestamp}]</a>${t.point}</div>`).join('')}
+    </div>
+  `;
+}
+
+async function runPodcast() {
+  const url = document.getElementById('podUrl').value.trim();
+  const btn = document.getElementById('podBtn'), st = document.getElementById('podStatus');
+  if (!url) return;
+  btn.disabled = true; st.textContent = 'Pulling transcript via local yt-dlp & extracting wisdom (10-20s)...';
+  try {
+    const res = await fetch('/api/podcast/summarize', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ url }) });
+    const data = await res.json();
+    if (data.ok) { renderPodcasts([data.result]); st.textContent = 'Podcast wisdom extracted!'; }
+    else st.textContent = 'Error: ' + data.error;
+  } finally { btn.disabled = false; }
+}
+
+function renderDrafts(list) {
+  if (!list || !list.length) {
+    document.getElementById('socDrafts').innerHTML = '<div class="card" style="color:var(--muted)">No drafts yet. Enter a topic above or click "Turn into LinkedIn/X Post" from Radar or Podcast tab!</div>';
+    return;
+  }
+  document.getElementById('socDrafts').innerHTML = list.map(d => {
+    const liUrl = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(d.linkedin_post);
+    const xUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent((d.x_thread && d.x_thread[0]) || '');
+    return `
+      <div class="card" style="margin-bottom:16px;">
+        <span class="tag">${d.tone.toUpperCase()}</span><span class="tag sage">${d.status}</span>
+        <h3 style="margin-top:8px;">${d.topic}</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;">
+          <div>
+            <div style="font-weight:800;font-size:13px;color:var(--accent);">LINKEDIN POST</div>
+            <pre class="post-box">${d.linkedin_post}</pre>
+            <button class="sec" onclick='copyTxt(${JSON.stringify(d.linkedin_post)})'>Copy LinkedIn</button>
+            <a href="${liUrl}" target="_blank" style="margin-left:8px;color:var(--blue);font-size:13px;font-weight:700;">Open LinkedIn →</a>
+          </div>
+          <div>
+            <div style="font-weight:800;font-size:13px;color:var(--blue);">X / TWITTER THREAD (${(d.x_thread||[]).length} Tweets)</div>
+            <pre class="post-box">${(d.x_thread || []).join('\n\n---\n\n')}</pre>
+            <button class="sec" onclick='copyTxt(${JSON.stringify((d.x_thread||[]).join("\n\n"))})'>Copy X Thread</button>
+            <a href="${xUrl}" target="_blank" style="margin-left:8px;color:var(--blue);font-size:13px;font-weight:700;">Post Tweet 1 →</a>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function genSocial(customTopic, customPts) {
+  const topic = customTopic || document.getElementById('socTopic').value.trim();
+  const tone = document.getElementById('socTone').value;
+  const btn = document.getElementById('socBtn'), st = document.getElementById('socStatus');
+  btn.disabled = true; st.textContent = 'Writing viral LinkedIn post + 5-tweet X thread...';
+  try {
+    const res = await fetch('/api/social/generate', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ topic, points: customPts, tone }) });
+    const data = await res.json();
+    if (data.ok) { STATE.drafts.unshift(data.draft); renderDrafts(STATE.drafts); st.textContent = 'Draft ready!'; }
+    else st.textContent = 'Error: ' + data.error;
+  } finally { btn.disabled = false; }
+}
+
+function sendToSocial(topic, pts) {
+  document.getElementById('socTopic').value = topic;
+  showTab('social', document.querySelectorAll('.nav-btn')[2]);
+  genSocial(topic, pts);
+}
+
+function renderFactory(f) {
+  document.getElementById('repoCount').textContent = f.repos_count;
+  document.getElementById('repoList').innerHTML = (f.repos || []).map(r => `<span class="repo-pill">${r}</span>`).join('');
+  document.getElementById('vfProjects').innerHTML = (f.video_projects || []).map(p => `
+    <div class="card">
+      <video controls style="width:100%;border-radius:10px;background:#000;margin-bottom:10px;" src="/vf-projects/${p.slug}/04_edit/final_master.mp4"></video>
+      <h3>${p.topic}</h3>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Slug: ${p.slug}</div>
+      <a class="ts" target="_blank" href="/vf-projects/${p.slug}/06_package/vibe_feedback.html">Review Studio</a>
+      <a class="ts" target="_blank" href="/vf-projects/${p.slug}/06_package/vibe_package.html">Thumbnails A/B</a>
+    </div>
+  `).join('');
+}
+
+async function saveKeysUI() {
+  const st = document.getElementById('keyStatus');
+  const payload = {
+    author_name: document.getElementById('kAuthor').value,
+    gemini_api_key: document.getElementById('kGemini').value,
+    groq_api_key: document.getElementById('kGroq').value,
+    composio_api_key: document.getElementById('kComposio').value,
+  };
+  const res = await fetch('/api/keys/save', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+  const d = await res.json();
+  st.textContent = d.ok ? 'Saved locally in config/keys.json!' : ('Error: ' + d.error);
+}
+
+function copyTxt(t) { navigator.clipboard.writeText(t); alert('Copied to clipboard!'); }
+
+bootstrap();
+</script>
+</body>
+</html>
