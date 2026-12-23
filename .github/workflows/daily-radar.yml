@@ -1,0 +1,31 @@
+name: Daily AI Radar & Social Drafts (24/7 Free Cloud)
+
+on:
+  schedule:
+    # Runs every day at 08:00 AM IST (02:30 UTC) even when your laptop is OFF
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  daily-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Daily AI & GitHub Radar + Generate LinkedIn/X Drafts
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          python cli_daily_job.py
+      - name: Commit Daily Digest & Live GitHub Pages Data
+        run: |
+          git config user.name "AI Command Center Bot"
+          git config user.email "bot@ai-command-center.local"
+          git add data/ docs/data/
+          git diff --staged --quiet || git commit -m "chore: daily AI radar & social drafts $(date -u +'%Y-%m-%d')"
+          git push || true
