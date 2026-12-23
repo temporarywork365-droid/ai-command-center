@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Abhishek's AI Command Center — Live 24/7</title>
+<style>
+  :root { --bg:#0D0C0A; --panel:#161412; --card:#1D1A17; --border:#2E2A26; --text:#F5F2EB; --muted:#A8A29E; --accent:#E07A4F; --sage:#9AB48B; --blue:#38BDF8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Segoe UI, system-ui, sans-serif; padding:28px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px; }
+  h1 { font-family:Georgia, serif; margin:0; font-size:30px; }
+  h1 span { color:var(--accent); }
+  .pill { background:rgba(154,180,139,0.18); color:var(--sage); border:1px solid rgba(154,180,139,0.4); padding:6px 14px; border-radius:999px; font-size:12px; font-weight:800; }
+  .tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+  .tbtn { background:var(--panel); color:var(--muted); border:1px solid var(--border); padding:10px 18px; border-radius:10px; font-weight:700; cursor:pointer; }
+  .tbtn.active { background:rgba(224,122,79,0.18); color:var(--accent); border-color:var(--accent); }
+  .tab { display:none; }
+  .tab.active { display:block; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; }
+  .tag { display:inline-block; font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; background:rgba(224,122,79,0.16); color:var(--accent); margin-right:6px; }
+  .tag.sage { background:rgba(154,180,139,0.18); color:var(--sage); }
+  .tag.blue { background:rgba(56,189,248,0.16); color:var(--blue); }
+  pre { white-space:pre-wrap; background:#11100E; border:1px solid var(--border); padding:14px; border-radius:12px; font-family:Segoe UI, sans-serif; font-size:14px; line-height:1.55; }
+  a { color:var(--text); text-decoration:none; }
+  a.link { color:var(--blue); font-weight:700; font-size:13px; }
+  button.copy { background:#24201C; color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; margin-right:10px; }
+  .pt { background:#13110F; border:1px solid var(--border); padding:10px 14px; border-radius:10px; margin-top:8px; font-size:14px; line-height:1.45; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Abhishek's AI Command <span>Center</span></h1>
+      <div style="color:var(--muted);font-size:13px;margin-top:4px;" id="updatedAt">24/7 Cloud Auto-Updated via GitHub Actions + OpenRouter</div>
+    </div>
+    <div class="pill">● LIVE 24/7 (CLOUD AUTOPILOT)</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tbtn active" onclick="openTab('radar',this)">📡 Daily AI & GitHub Radar</button>
+    <button class="tbtn" onclick="openTab('social',this)">✍️ Today's LinkedIn & X Posts</button>
+    <button class="tbtn" onclick="openTab('podcasts',this)">🎙️ Podcast Wisdom Archive</button>
+  </div>
+
+  <section id="t-radar" class="tab active">
+    <h2 style="font-size:18px;margin:0 0 12px;">🔥 Top Trending Useful GitHub Repos</h2>
+    <div class="grid" id="repos"></div>
+    <h2 style="font-size:18px;margin:24px 0 12px;">⚡ Today's AI Boom & Model News</h2>
+    <div class="grid" id="news"></div>
+    <h2 style="font-size:18px;margin:24px 0 12px;">🤗 Trending Hugging Face Models</h2>
+    <div class="grid" id="hf"></div>
+  </section>
+
+  <section id="t-social" class="tab">
+    <div id="drafts"></div>
+  </section>
+
+  <section id="t-podcasts" class="tab">
+    <div id="pods"></div>
+  </section>
+</div>
+<script>
+function openTab(id, b){ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('active')); document.getElementById('t-'+id).classList.add('active'); b.classList.add('active'); }
+function cp(t){ navigator.clipboard.writeText(t); alert('Copied!'); }
+
+async function loadAll(){
+  const [r, d, p] = await Promise.all([
+    fetch('./data/radar_latest.json').then(x=>x.json()).catch(()=>null),
+    fetch('./data/social_drafts.json').then(x=>x.json()).catch(()=>[]),
+    fetch('./data/podcast_history.json').then(x=>x.json()).catch(()=>[]),
+  ]);
+  if(r){
+    document.getElementById('updatedAt').textContent = 'Last 24/7 Cloud Scan: ' + (r.date_label || r.generated_at);
+    document.getElementById('repos').innerHTML = (r.trending_repos||[]).map(x=>`
+      <div class="card">
+        <span class="tag">★ ${x.stars.toLocaleString()}</span><span class="tag blue">${x.language}</span>
+        <h3 style="margin:10px 0 6px;"><a href="${x.url}" target="_blank">${x.name} →</a></h3>
+        <p style="color:var(--muted);font-size:13px;line-height:1.45;">${x.description}</p>
+        <div style="color:var(--sage);font-size:12px;font-weight:700;">💰 ${x.monetization_angle}</div>
+      </div>`).join('');
+    document.getElementById('news').innerHTML = (r.ai_news||[]).map(n=>`
+      <div class="card"><span class="tag">▲ ${n.score}</span><span class="tag sage">${n.comments} comments</span>
+        <h3 style="margin:10px 0 0;"><a href="${n.url}" target="_blank">${n.title} →</a></h3></div>`).join('');
+    document.getElementById('hf').innerHTML = (r.hf_models||[]).map(m=>`
+      <div class="card"><span class="tag blue">${m.pipeline_tag}</span><span class="tag">♥ ${m.likes}</span>
+        <h3 style="margin:10px 0 0;"><a href="${m.url}" target="_blank">${m.id} →</a></h3></div>`).join('');
+  }
+  document.getElementById('drafts').innerHTML = (d||[]).map(x=>{
+    const li = 'https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(x.linkedin_post);
+    const tw = 'https://twitter.com/intent/tweet?text='+encodeURIComponent((x.x_thread&&x.x_thread[0])||'');
+    return `<div class="card" style="margin-bottom:18px;">
+      <span class="tag">${(x.tone||'hinglish').toUpperCase()}</span><h3 style="margin:8px 0 12px;">${x.topic}</h3>
+      <div class="grid">
+        <div><b style="color:var(--accent);font-size:13px;">LINKEDIN POST</b><pre>${x.linkedin_post}</pre>
+          <button class="copy" onclick='cp(${JSON.stringify(x.linkedin_post)})'>Copy</button><a class="link" target="_blank" href="${li}">Post to LinkedIn →</a></div>
+        <div><b style="color:var(--blue);font-size:13px;">X / TWITTER THREAD</b><pre>${(x.x_thread||[]).join('\n\n---\n\n')}</pre>
+          <button class="copy" onclick='cp(${JSON.stringify((x.x_thread||[]).join("\n\n"))})'>Copy Thread</button><a class="link" target="_blank" href="${tw}">Post Tweet 1 →</a></div>
+      </div></div>`;
+  }).join('');
+  document.getElementById('pods').innerHTML = (p||[]).map(x=>`
+    <div class="card" style="margin-bottom:16px;">
+      <span class="tag">${x.channel}</span><span class="tag blue">${x.duration_label}</span>
+      <h2 style="font-family:Georgia,serif;margin:10px 0;">${x.title}</h2>
+      ${(x.takeaways||[]).map(t=>`<div class="pt"><a class="link" target="_blank" href="${t.jump_url}">[${t.timestamp}]</a> ${t.point}</div>`).join('')}
+    </div>`).join('');
+}
+loadAll();
+</script>
+</body>
+</html>
